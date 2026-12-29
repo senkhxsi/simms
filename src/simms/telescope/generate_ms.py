@@ -627,7 +627,7 @@ def create_ms(
     # over and drop every antenna but the first, which is what makes the beam centre in
     # POINTING.DIRECTION readable for antenna 0 alone.
     num_pntng_rows = num_ants * ntimes
-    pntng_chunks = min(row_chunks, num_pntng_rows)
+    pntng_chunks = min(row_chunks, num_pntng_rows, 1000) # cap chunk size for performance
     # Time-major, matching the main table: all antennas at t0, then all antennas at t1, ...
     pntng_ant_id = np.tile(np.arange(num_ants), ntimes)
     pntng_times = np.repeat(uvcoverage_data.time_entries, num_ants)
